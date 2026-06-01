@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: tlc_taxi_trips
+    meta:
+      external_location: >
+        (FROM read_parquet(
+          list_transform(
+            range(1, 13),
+            m -> 'https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-' ||
+                 lpad(CAST(m AS VARCHAR), 2, '0') || '.parquet'
+          )
+        ))
+      formatter: oldstyle
+
+    tables:
+      - name: yellow_tripdata_2025_01
+        description: "This table contains the raw taxi trip data, including pickup and dropoff locations, timestamps, and fare information."

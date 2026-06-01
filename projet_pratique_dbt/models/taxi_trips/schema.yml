@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: transform
+    description: "Dataset des trajets en taxi jaune de New York au cours de l'aannée 2025."
+    columns:
+      - name: tpep_pickup_datetime
+        description: "Horodatage du début du trajet."
+        tests:
+          - not_null
+          
+      - name: tpep_dropoff_datetime
+        description: "Horodatage de la fin du trajet."
+        tests:
+          - not_null
+
+      - name: trip_duration_minutes
+        description: "Durée du trajet en minutes, calculée à partir des horodatages de prise en charge et de dépose."
+        tests:
+          - not_null
+
+      - name: trip_distance
+        description: "Distance parcourue pendant le trajet, en miles."
+        tests:
+          - not_null
+
+      - name: passenger_count
+        description: "Nombre de passagers transportés pendant le trajet."
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+          - dbt_expectations.expect_column_values_to_be_of_type:
+              column_type: BIGINT
+
+      - name: payment_method
+        description: "Méthode de paiement utilisée pour le trajet (1 = carte de crédit, 2 = espèces)."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["Credit Card", "Cash"]
+
+      - name: store_and_fwd_flag
+        description: "Indique si le trajet a été stocké et transmis ultérieurement (Y/N)."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["N"]
+            
+      
+      - name: PULocationID
+        description: "Identifiant de l'emplacement de prise en charge du trajet."
+        tests:
+          - not_null  
+
+      - name: DOLocationID
+        description: "Identifiant de l'emplacement de dépose du trajet."
+        tests:
+          - not_null
+
+      - name: fare_amount
+        description: "Montant de la course, en dollars."
+        tests:
+          - not_null
+          
+      - name: total_amount
+        description: "Montant total payé pour le trajet, en dollars."
+        tests:
+          - not_null
+
+      - name: tip_amount
+        description: "Montant du pourboire donné pour le trajet, en dollars."
+        tests:
+          - not_null
+      
+      - name: tolls_amount
+        description: "Montant des péages payés pendant le trajet, en dollars."
+        tests:
+          - not_null
+
+      - name: improvement_surcharge
+        description: "Montant de la surcharge d'amélioration appliquée au trajet, en dollars."
+        tests:
+          - not_null
+
+      - name: congestion_surcharge
+        description: "Montant de la surcharge de congestion appliquée au trajet, en dollars."
+        tests:
+          - not_null
+      
+      - name: extra
+        description: "Montant de tout autre supplément appliqué au trajet, en dollars."
+        tests:
+          - not_null  
+      
+      - name: mta_tax
+        description: "Montant de la taxe MTA appliquée au trajet, en dollars."
+        tests:
+          - not_null
+
+      - name: airport_fee
+        description: "Montant de la taxe d'aéroport appliquée au trajet, en dollars."
+        tests:
+          - not_null
